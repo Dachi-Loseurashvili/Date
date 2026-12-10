@@ -1,6 +1,6 @@
-# For Ninutsi
+# For Ninuci
 
-The homepage is an 82-second Canvas film for Ninutsi. **Begin** starts the looping soundtrack and reveals a portrait in colored characters. The camera moves through her brown eye into a violet word-heart. Its words scatter into seeds that grow into a garden. Five flowers open into photographs as the camera moves between them. The last flower’s light becomes a point on Earth as the camera accelerates into space. Two luminous stars spiral around each other before colliding. The scattered stars trace the final line across a dense star field.
+The homepage is an 82-second Canvas film for Ninuci. **Begin** starts the looping soundtrack and reveals a portrait in colored characters. The camera moves through her brown eye into a violet word-heart. Its words scatter into seeds that grow into a garden. Five flowers open into photographs as the camera moves between them. The last flower’s light becomes a point on Earth as the camera accelerates into space. Two luminous stars spiral around each other before colliding. The scattered stars trace the final line across a dense star field.
 
 Pause, skip, replay, or jump to a scene using the chapter markers. Once started, the soundtrack keeps looping while the homepage is open, including on the final message. Mute controls the volume. Reduced-motion mode presents the same journey as stills, including each photograph.
 
@@ -8,7 +8,7 @@ All five experiences are statically rendered and run in the browser with local a
 
 ## Somewhere, only us.
 
-An interactive, five-chapter keepsake for Ninutsi, built with Next.js and React. The page is statically rendered and runs entirely in the browser. No backend, database, account, API key, or environment configuration is required.
+An interactive, five-chapter keepsake for Ninuci, built with Next.js and React. The page is statically rendered and runs entirely in the browser. No backend, database, account, API key, or environment configuration is required.
 
 The experience opens with a personal record player. **Turn the music on** starts the supplied _Always Forever_ by Cults; a second press enters the world. A quieter entrance is also available. Playback continues across chapters, with a prominent sound control in the header.
 

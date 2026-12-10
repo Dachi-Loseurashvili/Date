@@ -102,7 +102,7 @@ export function Reunion({
               aria-label="Bring our two stars together"
               aria-valuetext={
                 together
-                  ? "Together. I love you, Ninutsi."
+                  ? "Together. I love you, Ninuci."
                   : `${closeness} percent closer`
               }
             />
@@ -172,7 +172,7 @@ export function Reunion({
           <div className="reunion-half reunion-half--left">
             <Photo
               id="sofa"
-              alt="Dachi and Ninutsi together, a kiss on the cheek"
+              alt="Dachi and Ninuci together, a kiss on the cheek"
               sizes="(max-width: 700px) 90vw, 44vw"
             />
           </div>
@@ -186,7 +186,7 @@ export function Reunion({
             className={`reunion-star reunion-star--${side === -1 ? "left" : "right"}`}
             tabIndex={together ? -1 : 0}
             aria-hidden={together || undefined}
-            aria-label={`Bring ${index === 0 ? "Dachi" : "Ninutsi"} closer`}
+            aria-label={`Bring ${index === 0 ? "Dachi" : "Ninuci"} closer`}
             onPointerDown={(event) => {
               if (event.button !== 0) return;
               suppressClick.current = 0;

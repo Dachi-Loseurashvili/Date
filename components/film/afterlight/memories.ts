@@ -6,7 +6,7 @@ import { cross, image, pixel, surface } from "./pixels";
 const shots = [
   {
     name: "flowers",
-    description: "Ninutsi and Dachi with their bouquet",
+    description: "Ninuci and Dachi with their bouquet",
     crop: [0.02, 0.025, 0.98, 0.88],
     colors: ["#c98dce", "#fac1c8"],
   },
@@ -24,7 +24,7 @@ const shots = [
   },
   {
     name: "cheek",
-    description: "Ninutsi smiling as Dachi kisses her cheek",
+    description: "Ninuci smiling as Dachi kisses her cheek",
     crop: [0.018, 0.044, 0.98, 0.91],
     colors: ["#bfb4f3", "#f2b6c5"],
   },

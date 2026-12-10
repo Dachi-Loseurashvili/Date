@@ -1,17 +1,18 @@
 import { clamp, cue, cut, mix, randomFrom, type Stage } from "./timeline";
 import { cross, pixel, surface, turbulence } from "./afterlight/pixels";
 import { letterConstellation } from "./afterlight/constellation";
+import { stellarPalettes } from "./afterlight/stellar";
 
 const tau = Math.PI * 2;
-const dustInks = [
-  "#8e86ed",
-  "#b7ceff",
-  "#e4dcff",
-  "#f397d1",
-  "#ffba9d",
-  "#fff1d4",
+const [violet, jade] = stellarPalettes;
+const dustInks = [...violet.plasma.slice(1, 4), ...jade.plasma.slice(1, 4)];
+const letterInks = [
+  violet.plasma[2],
+  jade.plasma[3],
+  violet.plasma[3],
+  jade.plasma[4],
+  violet.plasma[4],
 ];
-const letterInks = ["#c0b7ff", "#deebff", "#f7e0ff", "#ffecc9", "#fff9eb"];
 const random = randomFrom(110229);
 
 const rays = Array.from({ length: 2250 }, (_, i) => {
@@ -72,10 +73,13 @@ function shockCloud() {
         (folds * (0.315 + spoke * 0.375 + curl * 0.165) * web +
           Math.exp(-r * 14) * 0.58) *
         (1 - cue(r, 0.78, 0.995));
-      const heat = cue(Math.cos(a + 0.56) * 0.6 + weather * 0.54, 0.08, 0.74);
-      data.data[i] = mix(96, 245, heat) + light * 24;
-      data.data[i + 1] = mix(84, 148, heat) + light * 47;
-      data.data[i + 2] = mix(243, 190, heat) + light * 20;
+      const tint = cue(Math.cos(a + 0.56) * 0.6 + weather * 0.54, 0.08, 0.74);
+      // Keep the two sides distinct. A smooth blend across the whole wave would wash both hues out.
+      const hue = tint < 0.5 ? violet : jade;
+      const shine = light * (0.61 + Math.abs(tint - 0.5) * 0.59);
+      for (let ch = 0; ch < 3; ch++) {
+        data.data[i + ch] = mix(hue.halo[ch], hue.surface[3][ch], shine);
+      }
       data.data[i + 3] = 255 * light * (0.82 + rand() * 0.29);
     }
   }
@@ -102,9 +106,10 @@ function impactGlow() {
       const light = clamp(
         body * 0.81 + (filaments * 0.42 + 0.19) * Math.exp(-4.1 * r),
       );
-      data.data[i] = mix(152, 255, light);
-      data.data[i + 1] = mix(126, 247, light);
-      data.data[i + 2] = mix(242, 233, light);
+      const hue = Math.cos(a + gas * 0.76) < 0 ? violet : jade;
+      for (let ch = 0; ch < 3; ch++) {
+        data.data[i + ch] = mix(hue.halo[ch], hue.surface[3][ch], light);
+      }
       data.data[i + 3] =
         255 *
         light *
@@ -256,28 +261,19 @@ function drawExplosion(
     for (let d = -beam; d <= beam; d += grid) {
       const grain = Math.abs(d) / beam;
       ctx.globalAlpha = core * (1 - grain) ** 1.88;
-      ctx.fillStyle = d < 0 ? "#dce5ff" : "#ffe2bc";
+      ctx.fillStyle = d < 0 ? violet.plasma[3] : jade.plasma[3];
       pixel(ctx, x + d, y, grid, grain < 0.42 ? 2 : 1);
       pixel(ctx, x, y + d * 0.53, grain < 0.42 ? 2 : 1, grid);
       ctx.globalAlpha *= 0.71;
       pixel(ctx, x + d * 0.6, y - d * 0.36, grid, 1);
       pixel(ctx, x + d * 0.46, y + d * 0.5, grid, 1);
     }
-    ctx.fillStyle = "#fff8eb";
+    ctx.fillStyle = violet.plasma[4];
     ctx.globalAlpha = core;
     cross(ctx, x, y, Math.round(unit * 0.015));
   }
   ctx.globalAlpha = 1;
 }
-
-const nightTints = [
-  "#9495dd",
-  "#b0a0ea",
-  "#bec7fd",
-  "#e6dbff",
-  "#dfacd8",
-  "#ffe2c6",
-];
 
 function starPositions(
   stage: Stage,
@@ -305,7 +301,7 @@ function starPositions(
       phase: rng() * tau,
       light: rng(),
       delay: rng(),
-      tint: i % nightTints.length,
+      tint: i % dustInks.length,
     };
   });
 }
@@ -351,12 +347,11 @@ function drawAfterglow(
     const attenuation = 1 - settled * 0.22 * (1 - cue(center, 0.1, 0.95));
     const pulse = 0.79 + 0.21 * Math.cos(p.phase + j * (0.85 + p.depth * 2.6));
     const light = (0.35 + 0.55 * p.light) * (0.48 + p.depth * 0.52) * pulse;
-    ctx.fillStyle = nightTints[p.tint];
+    ctx.fillStyle = dustInks[p.tint];
     ctx.globalAlpha = revealed * reveal * light * attenuation;
     if (p.depth > 0.83 && p.light > 0.91) {
       const ray = p.light > 0.982 && p.depth > 0.93 ? 5 : 2;
       cross(ctx, sx, sy, ray);
-      ctx.fillStyle = "#f7e9ff";
       pixel(ctx, sx, sy, ray > 2 ? 2 : 1);
     } else {
       pixel(ctx, sx, sy, p.depth > 0.76 && p.light > 0.8 ? 2 : 1, 1);
@@ -388,7 +383,7 @@ export function createFinale(ctx: CanvasRenderingContext2D, stage: Stage) {
     // Each moving star traces one point of a letter and keeps its own light.
     const connected = cue(time, cut.write + 2.27, cut.write + 3.44);
     if (connected > 0.01) {
-      ctx.fillStyle = "#b1abef";
+      ctx.fillStyle = violet.plasma[2];
       for (const edge of links) {
         const from = points[edge.from],
           to = points[edge.to];
@@ -449,7 +444,6 @@ export function createFinale(ctx: CanvasRenderingContext2D, stage: Stage) {
         ctx.globalAlpha *= 0.69;
         cross(ctx, px, py, ray);
         ctx.globalAlpha = appear * luma;
-        ctx.fillStyle = "#fff9ee";
         pixel(ctx, px, py, ray > 2 ? 2 : 1);
       } else {
         const pin =

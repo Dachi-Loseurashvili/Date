@@ -49,7 +49,7 @@ export function Cover({ onEnter }: { onEnter: () => void }) {
         </button>
         <div className="entrance-dedication">
           <span className="dedication-line" />
-          <span>FOR NINUTSI. FROM DACHI.</span>
+          <span>FOR Ninuci. FROM DACHI.</span>
         </div>
       </div>
       <div className="entrance-art" ref={artwork}>
@@ -102,7 +102,7 @@ export function Cover({ onEnter }: { onEnter: () => void }) {
           <div className="paper-image">
             <Photo
               id="flowers"
-              alt="Dachi and Ninutsi together with purple flowers"
+              alt="Dachi and Ninuci together with purple flowers"
               position="50% 40%"
               priority
               sizes="(max-width: 700px) 48vw, 27vw"

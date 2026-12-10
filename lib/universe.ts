@@ -9,7 +9,7 @@ export const memories: readonly Photograph[] = [
   {
     id: "flowers",
     title: "Exactly where I want to be.",
-    alt: "Dachi and Ninutsi together with a bouquet of purple flowers",
+    alt: "Dachi and Ninuci together with a bouquet of purple flowers",
     position: "50% 42%",
   },
   {
@@ -31,7 +31,7 @@ export const memories: readonly Photograph[] = [
   {
     id: "cheek",
     title: "ჩვენ და ხარისხიანი კამერები",
-    alt: "Ninutsi smiling as Dachi kisses her cheek",
+    alt: "Ninuci smiling as Dachi kisses her cheek",
   },
   {
     id: "embrace",

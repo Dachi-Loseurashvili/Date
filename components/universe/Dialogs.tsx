@@ -131,7 +131,7 @@ export function LetterDialog({ onClose }: { onClose: () => void }) {
   return (
     <Dialog
       onClose={onClose}
-      label="A letter from Dachi to Ninutsi"
+      label="A letter from Dachi to Ninuci"
       className="letter-dialog"
     >
       <article lang="ka">

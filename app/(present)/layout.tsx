@@ -4,8 +4,8 @@ import styles from "@/components/film/film.module.css";
 import { background } from "@/components/film/timeline";
 
 export const metadata: Metadata = {
-  title: "For Ninutsi",
-  description: "A little film for Ninutsi, from Dachi.",
+  title: "For Ninuci",
+  description: "A little film for Ninuci, from Dachi.",
   robots: {
     index: false,
     follow: false,

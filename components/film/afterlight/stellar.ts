@@ -12,25 +12,25 @@ import { cross, pixel, surface, turbulence } from "./pixels";
 const tau = Math.PI * 2;
 const photosphereSize = 78;
 const discRadius = photosphereSize * 0.445;
-const palettes = [
+export const stellarPalettes = [
   {
-    halo: [98, 113, 252],
-    plasma: ["#6b68ec", "#91b2ff", "#b5d8ff", "#e0ebff", "#f5f8ff"],
+    halo: [149, 82, 228],
+    plasma: ["#8060be", "#ae80e6", "#c69bf7", "#e3c8ff", "#f8eaff"],
     surface: [
-      [83, 110, 236],
-      [142, 173, 255],
-      [207, 229, 255],
-      [249, 251, 255],
+      [103, 53, 170],
+      [146, 89, 217],
+      [205, 159, 247],
+      [246, 222, 255],
     ],
   },
   {
-    halo: [241, 120, 119],
-    plasma: ["#c85e9a", "#f08d86", "#ffc392", "#ffe0b2", "#fff1d8"],
+    halo: [69, 157, 128],
+    plasma: ["#4d947a", "#6eb39a", "#97cbb4", "#bee0cd", "#e5f2e8"],
     surface: [
-      [177, 58, 102],
-      [248, 122, 97],
-      [255, 193, 126],
-      [255, 248, 218],
+      [40, 93, 79],
+      [72, 136, 112],
+      [121, 176, 151],
+      [194, 222, 204],
     ],
   },
 ] as const;
@@ -40,7 +40,7 @@ function corona(index: number) {
   const canvas = surface(size, size);
   const picture = canvas.createImageData(size, size);
   const random = randomFrom(14971 + index * 163);
-  const palette = palettes[index].halo;
+  const palette = stellarPalettes[index].halo;
   for (let row = 0, at = 0; row < size; row++) {
     for (let col = 0; col < size; col++, at += 4) {
       const x = (col + 0.5 - size / 2) / (size / 2);
@@ -133,7 +133,7 @@ function photosphere(index: number) {
   const canvas = surface(photosphereSize, photosphereSize);
   const pixels = canvas.createImageData(photosphereSize, photosphereSize);
   const material = sphericalMaterial(2 + index * 7);
-  const palette = palettes[index].surface;
+  const palette = stellarPalettes[index].surface;
   return (
     rotation: number,
     facing: number,
@@ -184,7 +184,7 @@ const field = Array.from({ length: 550 }, (_, i) => ({
   lift: (random() - 0.5) * 1.5,
   radius: 1.15 + random() ** 1.9 * 3.39,
   beat: random(),
-  ink: i % palettes[0].plasma.length,
+  ink: i % stellarPalettes[0].plasma.length,
 }));
 const bridge = Array.from({ length: 330 }, (_, i) => ({
   phase: random(),
@@ -300,7 +300,7 @@ export function createStars(ctx: CanvasRenderingContext2D, stage: Stage) {
           for (let j = 0; j < flecks; j++) {
             const q = field[i * 14 + j];
             const orbit = q.azimuth + time * 0.93;
-            ctx.fillStyle = palettes[star].plasma[q.ink];
+            ctx.fillStyle = stellarPalettes[star].plasma[q.ink];
             ctx.globalAlpha = train * falloff * (0.22 + q.beat * 0.42);
             pixel(
               ctx,
@@ -328,7 +328,7 @@ export function createStars(ctx: CanvasRenderingContext2D, stage: Stage) {
           (1 - dance.approach * 0.78);
         const x = mix(a.x, b.x, f) - (dy / separation) * swash;
         const y = mix(a.y, b.y, f) + (dx / separation) * swash;
-        ctx.fillStyle = palettes[p.channel % 2].plasma[i % 5];
+        ctx.fillStyle = stellarPalettes[p.channel % 2].plasma[i % 5];
         ctx.globalAlpha =
           resolve * glow * bend * p.glow * (0.2 + charge * 0.58);
         pixel(ctx, x, y, i % 17 === 0 ? 2 : 1, 1);
@@ -338,7 +338,7 @@ export function createStars(ctx: CanvasRenderingContext2D, stage: Stage) {
     const order = a.z < b.z ? [0, 1] : [1, 0];
     for (const i of order) {
       const body = dance.bodies[i];
-      const palette = palettes[i].plasma;
+      const palette = stellarPalettes[i].plasma;
       const bodyRadius =
         mix(1.1, unit * (i ? 0.052 : 0.064), resolve) *
         body.scale *

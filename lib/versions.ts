@@ -5,7 +5,7 @@ export const recordPlayerVersion = {
   commit: "ac34f91b6181ffcb2cf4fa3cf24d7549f43f8bb2",
   commitTitle: "version navigation",
   pageTitle: "Somewhere, only us.",
-  description: "A small world, made of all our little things. For Ninutsi, from Dachi.",
+  description: "A small world, made of all our little things. For Ninuci, from Dachi.",
   lang: "en",
   themeColor: "#102a25",
 } as const;

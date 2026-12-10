@@ -159,7 +159,7 @@ export function Prelude({
         <span className="turntable-screw turntable-screw--two" />
       </div>
       <p className="prelude-footnote">
-        FOR NINUTSI. &nbsp; FIVE LITTLE WORLDS. &nbsp; NO PLACE ELSE TO BE.
+        FOR Ninuci. &nbsp; FIVE LITTLE WORLDS. &nbsp; NO PLACE ELSE TO BE.
       </p>
     </section>
   );

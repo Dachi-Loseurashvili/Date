@@ -23,12 +23,12 @@ const stills = [
   {
     from: 0,
     time: 1.32,
-    description: "Ninutsi’s portrait drawn in tiny colored characters",
+    description: "Ninuci’s portrait drawn in tiny colored characters",
   },
   {
     from: cut.widen,
     time: chapters[1].still,
-    description: "Stars and a violet heart inside Ninutsi’s brown eye",
+    description: "Stars and a violet heart inside Ninuci’s brown eye",
   },
   {
     from: cut.heart,
@@ -50,7 +50,7 @@ const stills = [
   {
     from: cut.twins,
     time: chapters[6].still,
-    description: "A cool blue star and a golden star circling each other",
+    description: "A violet star and a muted green star circling each other",
   },
 ];
 
@@ -414,7 +414,7 @@ export function Film() {
     <main className={styles.film} data-state={state}>
       <audio ref={audio} src="/audio/coolaudio.mp3" preload="none" loop />
       <header className={styles.header}>
-        <span className={styles.dedication}>For Ninutsi</span>
+        <span className={styles.dedication}>For Ninuci</span>
         <VersionMenu
           prominent
           onToggle={(open) => {

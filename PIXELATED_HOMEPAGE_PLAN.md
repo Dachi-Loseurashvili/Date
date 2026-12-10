@@ -4,7 +4,7 @@
 
 ## 1. What the new homepage will do
 
-The homepage will be a short, continuous animation against an almost black background. After one **Begin** press, Ninutsi appears in the pose from the supplied portrait, rendered from the first visible frame as tiny colored characters. She lowers her chin, then opens both eyes wider. The camera moves into one of her brown eyes, lets the iris grow across the character grid, and keeps going until the pupil fills the viewport and the artwork goes completely dark.
+The homepage will be a short, continuous animation against an almost black background. After one **Begin** press, Ninuci appears in the pose from the supplied portrait, rendered from the first visible frame as tiny colored characters. She lowers her chin, then opens both eyes wider. The camera moves into one of her brown eyes, lets the iris grow across the character grid, and keeps going until the pupil fills the viewport and the artwork goes completely dark.
 
 Flowers grow out of that darkness and disappear. Whole love-related words then gather into a large heart. Every visible mark that makes up the heart is part of a word. A cool moon arrives from the left and a warm sun from the right. They merge and send a starburst across the scene. The light resolves into **“I love you more than you could ever imagine”**, using the same discrete marks as the rest of the animation. The message stays on screen until she chooses to replay or leave.
 

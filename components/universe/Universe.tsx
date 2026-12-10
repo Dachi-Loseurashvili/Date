@@ -119,7 +119,7 @@ export function Universe() {
           <span>n</span>
         </button>
         <span className="masthead-caption">
-          {entered ? "A SMALL WORLD, JUST FOR TWO" : "FOR NINUTSI. FROM DACHI."}
+          {entered ? "A SMALL WORLD, JUST FOR TWO" : "FOR Ninuci. FROM DACHI."}
         </span>
         <div className="masthead-tools">
           <div className="masthead-playback">
