@@ -15,8 +15,6 @@ import { Sky } from "./Sky";
 import { Transit } from "./Transit";
 import { useSoundtrack } from "./useSoundtrack";
 import { LetterDialog, PhotoDialog } from "./Dialogs";
-import { VersionMenu } from "@/components/versions/VersionMenu";
-import { recordPlayerVersion } from "@/lib/versions";
 
 export function Universe() {
   const [chapter, setChapter] = useState<Chapter>("entrance");
@@ -154,7 +152,6 @@ export function Universe() {
               </>
             )}
           </div>
-          <VersionMenu prominent current={recordPlayerVersion.slug} />
         </div>
       </header>
       {entered && sound === "error" && (

@@ -2,7 +2,6 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import type { PastVersion } from "@/lib/versions";
-import { VersionMenu } from "./VersionMenu";
 import styles from "./Versions.module.css";
 
 export function archiveMetadata(version: PastVersion): Metadata {
@@ -48,7 +47,6 @@ export function ArchiveDocument({
           <span className={styles.archiveLabel}>
             {version.title} &nbsp; / &nbsp; {version.date}
           </span>
-          <VersionMenu current={version.slug} />
         </header>
         {children}
       </body>

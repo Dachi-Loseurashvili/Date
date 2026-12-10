@@ -48,8 +48,3 @@ export const pastVersions = [
 ] as const;
 
 export type PastVersion = (typeof pastVersions)[number];
-export type VersionSlug = PastVersion["slug"];
-
-export function versionHref(version: PastVersion): string {
-  return `/versions/${version.slug}`;
-}

@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { VersionMenu } from "@/components/versions/VersionMenu";
-import { recordPlayerVersion, versionHref } from "@/lib/versions";
 import { loadClose, loadOpening, openingHold } from "./portrait";
 import { createRenderer } from "./renderer";
 import { chapterAt, chapters, cut, message } from "./timeline";
@@ -76,7 +74,6 @@ export function Film() {
   const [stillIndex, setStillIndex] = useState(0);
   const [buffering, setBuffering] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [chapterIndex, setChapterIndex] = useState(0);
   const [soundRequested, setSoundRequested] = useState(false);
   const [muted, setMuted] = useState(false);
@@ -415,13 +412,6 @@ export function Film() {
       <audio ref={audio} src="/audio/coolaudio.mp3" preload="none" loop />
       <header className={styles.header}>
         <span className={styles.dedication}>For Ninuci</span>
-        <VersionMenu
-          prominent
-          onToggle={(open) => {
-            setMenuOpen(open);
-            if (open) playback.current?.pause();
-          }}
-        />
       </header>
 
       <section
@@ -492,7 +482,6 @@ export function Film() {
               ref={firstAction}
               type="button"
               className={styles.control}
-              disabled={menuOpen && state === "paused"}
               onClick={() =>
                 state === "playing"
                   ? playback.current?.pause()
@@ -545,24 +534,14 @@ export function Film() {
             Preparing the next scene…
           </span>
         )}
-        {final && (
-          <>
-            {state === "finished" && (
-              <button
-                className={styles.control}
-                type="button"
-                onClick={() => playback.current?.begin()}
-              >
-                {reducedMotion ? "Start over" : "Replay"}
-              </button>
-            )}
-            <a
-              className={styles.control}
-              href={versionHref(recordPlayerVersion)}
-            >
-              Somewhere, only us. <span aria-hidden="true">↗</span>
-            </a>
-          </>
+        {state === "finished" && (
+          <button
+            className={styles.control}
+            type="button"
+            onClick={() => playback.current?.begin()}
+          >
+            {reducedMotion ? "Start over" : "Replay"}
+          </button>
         )}
       </div>
     </main>

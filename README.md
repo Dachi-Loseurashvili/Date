@@ -20,9 +20,9 @@ The experience opens with a personal record player. **Turn the music on** starts
 
 The sky responds to the music when Web Audio is available. Audio playback works without visual analysis. Canvas effects are bounded, pause in background tabs, and respect reduced motion; scene transitions have a motion-free fallback. Dialogs support Escape, arrow keys, and focus restoration.
 
-## Past versions
+## Archive URLs
 
-The **Past versions · 4** menu is available throughout the new film. Each archive offers **Back to now**:
+Each archive is available at its direct URL and offers **Back to now**.
 
 - **Flowers**: `/versions/flowers` — `9f5a161e580aebf483009a800e5921eb2f474539`
 - **Girlfriend’s day**: `/versions/girlfriends-day` — `ac1af7a4cad362bd47a10180d6c985646fff22c9`
