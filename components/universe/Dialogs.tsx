@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 import type { PhotoSelection } from "@/lib/universe";
-import { FINAL_LETTER } from "@/lib/surpriseContent";
+import type { FINAL_LETTER } from "@/lib/surpriseContent";
 import { Arrow, Photo, Star } from "./Artwork";
 
 function Dialog({
@@ -127,7 +127,7 @@ export function PhotoDialog({
   );
 }
 
-export function LetterDialog({ onClose }: { onClose: () => void }) {
+export function LetterDialog({ letter, onClose }: { letter: typeof FINAL_LETTER; onClose: () => void }) {
   return (
     <Dialog
       onClose={onClose}
@@ -139,13 +139,13 @@ export function LetterDialog({ onClose }: { onClose: () => void }) {
         <p className="eyebrow" lang="en">
           FOR YOUR EYES, ALWAYS.
         </p>
-        <h2>{FINAL_LETTER.title}</h2>
-        <p className="letter-salutation">{FINAL_LETTER.salutation}</p>
-        {FINAL_LETTER.body.split("\n\n").map((paragraph, index) => (
+        <h2>{letter.title}</h2>
+        <p className="letter-salutation">{letter.salutation}</p>
+        {letter.body.split("\n\n").map((paragraph, index) => (
           <p key={index}>{paragraph}</p>
         ))}
         <p className="letter-signature">
-          {FINAL_LETTER.signature}
+          {letter.signature}
           <Star />
         </p>
       </article>

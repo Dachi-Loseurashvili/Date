@@ -1,11 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { memories } from "@/lib/universe";
 import type { Photograph } from "@/lib/universe";
-import { ChapterLink, Photo, Star } from "./Artwork";
+import { ChapterLink, Photo, Star, photoSource } from "./Artwork";
 
-const negatives = [memories[3], memories[0], memories[2]];
 const GRID_X = 16,
   GRID_Y = 20;
 type Point = { x: number; y: number };
@@ -98,7 +96,7 @@ function DevelopingPhoto({
       setCoverage(0);
     };
     image.onload = paint;
-    image.src = `/assets/universe/${photo.id}.webp`;
+    image.src = photoSource(photo.id);
     const observer = new ResizeObserver(paint);
     observer.observe(element);
     paint();
@@ -208,7 +206,8 @@ function DevelopingPhoto({
   );
 }
 
-export function Darkroom({ onNext }: { onNext: () => void }) {
+export function Darkroom({ memories, onNext }: { memories: readonly Photograph[]; onNext: () => void }) {
+  const negatives = [memories[3], memories[0], memories[2]];
   const [selected, setSelected] = useState(0);
   const [developed, setDeveloped] = useState<string[]>([]);
   return (

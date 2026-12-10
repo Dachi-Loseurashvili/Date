@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { PointerEvent } from "react";
-import { keepsakes } from "@/lib/universe";
+import type { Keepsake } from "@/lib/universe";
 import { Arrow, ChapterLink, Photo, Star } from "./Artwork";
 
 const nodes = [
@@ -13,11 +13,13 @@ const nodes = [
 ];
 
 export function LittleThings({
+  keepsakes,
   found,
   onOpen,
   onDiscover,
   onNext,
 }: {
+  keepsakes: readonly Keepsake[];
   found: readonly number[];
   onOpen: (index: number) => void;
   onDiscover: (index: number) => void;

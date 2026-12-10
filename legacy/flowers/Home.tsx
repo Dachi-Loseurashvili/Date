@@ -5,11 +5,16 @@ import { ConfirmationScreen } from "@/legacy/flowers/components/ConfirmationScre
 import { DatePlanner } from "@/legacy/flowers/components/DatePlanner";
 import { InvitationCard } from "@/legacy/flowers/components/InvitationCard";
 import { MusicPlayer } from "@/legacy/flowers/components/MusicPlayer";
-import type { DatePlan } from "@/legacy/flowers/lib/plan";
+import type { FLOWERS_COPY, FATE_WHEEL_OPTIONS } from "@/legacy/flowers/lib/content";
+import type { DatePlan, DateType } from "@/legacy/flowers/lib/plan";
 
 type Screen = "invitation" | "planner" | "confirmation";
 
-export default function Home() {
+export default function Home({ copy, dateOptions, fateOptions }: {
+  copy: typeof FLOWERS_COPY;
+  dateOptions: readonly DateType[];
+  fateOptions: typeof FATE_WHEEL_OPTIONS;
+}) {
   const [screen, setScreen] = useState<Screen>("invitation");
   const [confirmedPlan, setConfirmedPlan] = useState<DatePlan | null>(null);
   const [webhookConfigured, setWebhookConfigured] = useState(false);
@@ -35,15 +40,16 @@ export default function Home() {
         </div>
 
         {screen === "invitation" ? (
-          <InvitationCard onAccept={() => setScreen("planner")} />
+          <InvitationCard copy={copy.invitation} onAccept={() => setScreen("planner")} />
         ) : null}
 
         {screen === "planner" ? (
-          <DatePlanner onComplete={handlePlanComplete} />
+          <DatePlanner copy={copy.planner} dateOptions={dateOptions} fateOptions={fateOptions} onComplete={handlePlanComplete} />
         ) : null}
 
         {screen === "confirmation" && confirmedPlan ? (
           <ConfirmationScreen
+            copy={copy.confirmation}
             configured={webhookConfigured}
             onReset={resetFlow}
             plan={confirmedPlan}

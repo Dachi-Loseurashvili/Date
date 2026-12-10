@@ -1,6 +1,14 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 
+const filmPhotos = new Set(["flowers", "hands", "sofa", "cheek", "kiss"]);
+
+export function photoSource(id: string) {
+  return filmPhotos.has(id)
+    ? `/assets/universe/${id}.webp`
+    : `/versions/media/somewhere-only-us/photos/${id}.webp`;
+}
+
 export function Photo({
   id,
   alt,
@@ -16,7 +24,7 @@ export function Photo({
 }) {
   return (
     <Image
-      src={`/assets/universe/${id}.webp`}
+      src={photoSource(id)}
       alt={alt}
       fill
       unoptimized

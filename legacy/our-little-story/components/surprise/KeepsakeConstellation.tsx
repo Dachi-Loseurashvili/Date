@@ -1,17 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import {
-  KEEPSAKES,
-  KEEPSAKES_REQUIRED_TO_UNLOCK,
-  PAGE_COPY,
-} from "@/legacy/our-little-story/lib/surpriseContent";
+import type { KEEPSAKES, PAGE_COPY } from "@/legacy/our-little-story/lib/surpriseContent";
 
 type KeepsakeConstellationProps = {
+  keepsakes: typeof KEEPSAKES;
+  copy: typeof PAGE_COPY;
   onRevealLetter: () => void;
 };
 
 export function KeepsakeConstellation({
+  keepsakes,
+  copy,
   onRevealLetter,
 }: KeepsakeConstellationProps) {
   const [openedIds, setOpenedIds] = useState<Set<string>>(() => new Set());
@@ -25,27 +25,27 @@ export function KeepsakeConstellation({
   }
 
   const openedCount = openedIds.size;
-  const canReveal = openedCount >= KEEPSAKES_REQUIRED_TO_UNLOCK;
+  const canReveal = openedCount >= keepsakes.length;
 
   return (
     <section className="keepsake-section" aria-labelledby="keepsake-title">
       <FloatingConstellation />
       <div className="keepsake-shell">
         <header className="section-intro section-intro-night">
-          <p className="eyebrow eyebrow-light">{PAGE_COPY.keepsakeEyebrow}</p>
-          <h2 id="keepsake-title">{PAGE_COPY.keepsakeTitle}</h2>
-          <p>{PAGE_COPY.keepsakeBody}</p>
+          <p className="eyebrow eyebrow-light">{copy.keepsakeEyebrow}</p>
+          <h2 id="keepsake-title">{copy.keepsakeTitle}</h2>
+          <p>{copy.keepsakeBody}</p>
         </header>
 
         <div className="keepsake-progress" aria-live="polite">
-          <span style={{ width: `${(openedCount / KEEPSAKES.length) * 100}%` }} />
+          <span style={{ width: `${(openedCount / keepsakes.length) * 100}%` }} />
           <p>
-            უკვე ნახე: {openedCount} / {KEEPSAKES.length}
+            უკვე ნახე: {openedCount} / {keepsakes.length}
           </p>
         </div>
 
         <div className="keepsake-grid">
-          {KEEPSAKES.map((keepsake, index) => {
+          {keepsakes.map((keepsake, index) => {
             const isOpen = openedIds.has(keepsake.id);
 
             return (
@@ -74,14 +74,14 @@ export function KeepsakeConstellation({
             <span className="envelope-flap" />
             <span className="wax-seal">♡</span>
           </div>
-          <p>{canReveal ? PAGE_COPY.letterReady : PAGE_COPY.letterLocked}</p>
+          <p>{canReveal ? copy.letterReady : copy.letterLocked}</p>
           <button
             className="letter-button"
             disabled={!canReveal}
             onClick={onRevealLetter}
             type="button"
           >
-            {PAGE_COPY.letterButton}
+            {copy.letterButton}
           </button>
         </div>
       </div>

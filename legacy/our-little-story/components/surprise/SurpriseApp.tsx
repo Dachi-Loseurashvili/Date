@@ -1,12 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FinalLetter } from "@/legacy/our-little-story/components/surprise/FinalLetter";
-import { HeroScene } from "@/legacy/our-little-story/components/surprise/HeroScene";
+import type { ReactNode } from "react";
 import { KeepsakeConstellation } from "@/legacy/our-little-story/components/surprise/KeepsakeConstellation";
-import { MemoryJourney } from "@/legacy/our-little-story/components/surprise/MemoryJourney";
+import type { KEEPSAKES, PAGE_COPY } from "@/legacy/our-little-story/lib/surpriseContent";
 
-export function SurpriseApp() {
+export function SurpriseApp({
+  children,
+  letter,
+  keepsakes,
+  copy,
+}: {
+  children: ReactNode;
+  letter: ReactNode;
+  keepsakes: typeof KEEPSAKES;
+  copy: typeof PAGE_COPY;
+}) {
   const [letterRevealed, setLetterRevealed] = useState(false);
 
   useEffect(() => {
@@ -35,10 +44,9 @@ export function SurpriseApp() {
 
   return (
     <main className="surprise-app">
-      <HeroScene />
-      <MemoryJourney />
-      <KeepsakeConstellation onRevealLetter={revealLetter} />
-      {letterRevealed ? <FinalLetter /> : null}
+      {children}
+      <KeepsakeConstellation keepsakes={keepsakes} copy={copy} onRevealLetter={revealLetter} />
+      {letterRevealed ? letter : null}
     </main>
   );
 }

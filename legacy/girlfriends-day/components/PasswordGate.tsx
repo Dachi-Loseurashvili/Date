@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { PASSCODE } from "@/legacy/girlfriends-day/lib/girlfriendDay";
 
 type PasswordGateProps = {
+  passcode: string;
   onUnlock: () => void;
 };
 
 const KEYPAD_ITEMS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "del"];
 
-export function PasswordGate({ onUnlock }: PasswordGateProps) {
+export function PasswordGate({ onUnlock, passcode }: PasswordGateProps) {
   const [entry, setEntry] = useState("");
   const [error, setError] = useState("");
   const [isShaking, setIsShaking] = useState(false);
@@ -56,7 +56,7 @@ export function PasswordGate({ onUnlock }: PasswordGateProps) {
   }
 
   function validateEntry(nextEntry: string) {
-    if (nextEntry === PASSCODE) {
+    if (nextEntry === passcode) {
       setError("");
       onUnlock();
       return;
@@ -66,14 +66,14 @@ export function PasswordGate({ onUnlock }: PasswordGateProps) {
   }
 
   function handleDigit(digit: string) {
-    if (isShaking || entry.length >= PASSCODE.length) {
+    if (isShaking || entry.length >= passcode.length) {
       return;
     }
 
     const nextEntry = `${entry}${digit}`;
     setEntry(nextEntry);
 
-    if (nextEntry.length === PASSCODE.length) {
+    if (nextEntry.length === passcode.length) {
       validateEntry(nextEntry);
     }
   }
@@ -94,8 +94,8 @@ export function PasswordGate({ onUnlock }: PasswordGateProps) {
           <div className="pixel-heart" />
         </div>
 
-        <div className="passcode-dots" aria-label={`${entry.length} of 4 digits entered`}>
-          {Array.from({ length: PASSCODE.length }, (_, index) => (
+        <div className="passcode-dots" aria-label={`${entry.length} of ${passcode.length} digits entered`}>
+          {Array.from({ length: passcode.length }, (_, index) => (
             <span
               className={`passcode-dot ${index < entry.length ? "passcode-dot-filled" : ""}`}
               key={index}

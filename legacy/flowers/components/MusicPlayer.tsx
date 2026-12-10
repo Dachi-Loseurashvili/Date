@@ -4,8 +4,8 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { BloomingFlowers } from "@/legacy/flowers/components/BloomingFlowers";
 
-const AUDIO_SRC = "/versions/flowers/music/shes-my-collar.mp3";
-const COVER_SRC = "/versions/flowers/music/gorillaz.webp";
+const AUDIO_SRC = "/versions/media/flowers/music/shes-my-collar.mp3";
+const COVER_SRC = "/versions/media/flowers/music/gorillaz.webp";
 
 function formatTime(value: number): string {
   if (!Number.isFinite(value) || value <= 0) {

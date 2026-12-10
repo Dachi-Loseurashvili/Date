@@ -3,12 +3,14 @@
 import { useState } from "react";
 import { BloomingFlowers } from "@/legacy/flowers/components/BloomingFlowers";
 import { RunawayButton } from "@/legacy/flowers/components/RunawayButton";
+import type { FLOWERS_COPY } from "@/legacy/flowers/lib/content";
 
 type InvitationCardProps = {
+  copy: typeof FLOWERS_COPY.invitation;
   onAccept: () => void;
 };
 
-export function InvitationCard({ onAccept }: InvitationCardProps) {
+export function InvitationCard({ onAccept, copy }: InvitationCardProps) {
   const [rejectionMessage, setRejectionMessage] = useState("");
 
   return (
@@ -20,10 +22,10 @@ export function InvitationCard({ onAccept }: InvitationCardProps) {
 
       <div className="relative z-10">
         <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-purple-500 sm:text-sm">
-          date invite ninucas dachisgan
+          {copy.byline}
         </p>
         <h1 className="text-balance text-4xl font-bold leading-tight text-purple-950 sm:text-5xl">
-          camoxval chemtan dateze?
+          {copy.title}
         </h1>
         
 
@@ -36,7 +38,7 @@ export function InvitationCard({ onAccept }: InvitationCardProps) {
             Yes
           </button>
 
-          <RunawayButton onRejectedAttempt={setRejectionMessage} />
+          <RunawayButton messages={copy.rejections} onRejectedAttempt={setRejectionMessage} />
         </div>
 
         <p

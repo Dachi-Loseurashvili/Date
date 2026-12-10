@@ -1,27 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { FLOWERS_COPY, FATE_WHEEL_OPTIONS } from "@/legacy/flowers/lib/content";
 
-type FateWheelOption = {
-  label: string;
-  positive: boolean;
-  angle: number;
-};
-
-const FATE_WHEEL_OPTIONS: FateWheelOption[] = [
-  { label: "ki", positive: true, angle: 0 },
-  { label: "ara", positive: false, angle: 36 },
-  { label: "100%", positive: true, angle: 72 },
-  { label: "ew", positive: false, angle: 108 },
-  { label: "ratqmaunda", positive: true, angle: 144 },
-  { label: "aratqo", positive: false, angle: 180 },
-  { label: "dghesve", positive: true, angle: 216 },
-  { label: "araa", positive: false, angle: 252 },
-  { label: "kii", positive: true, angle: 288 },
-  { label: "obviously", positive: true, angle: 324 },
-];
-
-const POSITIVE_OPTIONS = FATE_WHEEL_OPTIONS.filter((option) => option.positive);
 const DEFAULT_SPIN_DURATION_MS = 2600;
 const REDUCED_MOTION_SPIN_DURATION_MS = 120;
 const FULL_TURNS = 6;
@@ -44,7 +25,10 @@ function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-export function FateWheel() {
+export function FateWheel({ copy, options }: {
+  copy: Pick<typeof FLOWERS_COPY.planner, "fateTitle" | "fatePrompt" | "fateResult">;
+  options: typeof FATE_WHEEL_OPTIONS;
+}) {
   const [rotation, setRotation] = useState(0);
   const [durationMs, setDurationMs] = useState(DEFAULT_SPIN_DURATION_MS);
   const [isSpinning, setIsSpinning] = useState(false);
@@ -68,8 +52,8 @@ export function FateWheel() {
       clearTimeout(timeoutRef.current);
     }
 
-    const selectedOption =
-      POSITIVE_OPTIONS[Math.floor(Math.random() * POSITIVE_OPTIONS.length)];
+    const positiveOptions = options.filter((option) => option.positive);
+    const selectedOption = positiveOptions[Math.floor(Math.random() * positiveOptions.length)];
     const shouldReduceMotion = prefersReducedMotion();
     const spinDuration = shouldReduceMotion
       ? REDUCED_MOTION_SPIN_DURATION_MS
@@ -93,9 +77,9 @@ export function FateWheel() {
   return (
     <section className="rounded-lg border border-purple-100 bg-purple-50/70 p-4 shadow-sm sm:p-5">
       <div className="text-center">
-        <h2 className="text-lg font-bold text-purple-950">bediscera</h2>
+        <h2 className="text-lg font-bold text-purple-950">{copy.fateTitle}</h2>
         <p className="mt-1 text-xs font-medium text-purple-500">
-          beds miende. unda cavidet dateze?
+          {copy.fatePrompt}
         </p>
       </div>
 
@@ -114,7 +98,7 @@ export function FateWheel() {
             <span className="absolute left-1/2 top-[8%] h-3 w-3 -translate-x-1/2 rounded-full bg-fuchsia-400 ring-4 ring-white" />
           </div>
 
-          {FATE_WHEEL_OPTIONS.map((option) => (
+          {options.map((option) => (
             <span
               className={[
                 "absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border px-2.5 py-1 text-[0.68rem] font-bold shadow-sm sm:text-xs",
@@ -145,7 +129,7 @@ export function FateWheel() {
         aria-live="polite"
         className="mt-3 min-h-5 text-center text-sm font-bold text-purple-700"
       >
-        {result ? `bedisceram tqva: ${result}` : ""}
+        {result ? `${copy.fateResult}${result}` : ""}
       </p>
     </section>
   );

@@ -2,9 +2,9 @@
 
 import type { CSSProperties } from "react";
 import { useEffect, useState } from "react";
-import { PUZZLE_IMAGE_SRC } from "@/legacy/girlfriends-day/lib/girlfriendDay";
 
 type PicturePuzzleProps = {
+  image: string;
   isSolved: boolean;
   onSolved: () => void;
 };
@@ -48,8 +48,8 @@ function createShuffledTiles() {
   return tiles;
 }
 
-function getTileImageStyle(tile: number, hasPuzzleImage: boolean): CSSProperties {
-  if (!hasPuzzleImage) {
+function getTileImageStyle(tile: number, image?: string): CSSProperties {
+  if (!image) {
     const hue = 318 + tile * 9;
 
     return {
@@ -63,13 +63,13 @@ function getTileImageStyle(tile: number, hasPuzzleImage: boolean): CSSProperties
   const positionY = (row / (GRID_SIZE - 1)) * 100;
 
   return {
-    backgroundImage: `url("${PUZZLE_IMAGE_SRC}")`,
+    backgroundImage: `url("${image}")`,
     backgroundPosition: `${positionX}% ${positionY}%`,
     backgroundSize: `${GRID_SIZE * 100}% ${GRID_SIZE * 100}%`,
   };
 }
 
-export function PicturePuzzle({ isSolved, onSolved }: PicturePuzzleProps) {
+export function PicturePuzzle({ image, isSolved, onSolved }: PicturePuzzleProps) {
   const [tiles, setTiles] = useState<number[]>([]);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [imageStatus, setImageStatus] = useState<"loading" | "loaded" | "error">(
@@ -127,7 +127,7 @@ export function PicturePuzzle({ isSolved, onSolved }: PicturePuzzleProps) {
         className="sr-only"
         onError={() => setImageStatus("error")}
         onLoad={() => setImageStatus("loaded")}
-        src={PUZZLE_IMAGE_SRC}
+        src={image}
       />
 
       <div className="section-heading">
@@ -145,12 +145,12 @@ export function PicturePuzzle({ isSolved, onSolved }: PicturePuzzleProps) {
             className="completed-puzzle"
             style={
               hasPuzzleImage
-                ? { backgroundImage: `url("${PUZZLE_IMAGE_SRC}")` }
+                ? { backgroundImage: `url("${image}")` }
                 : undefined
             }
           >
             {!hasPuzzleImage ? (
-              <span>replace public/assets/puzzle-photo.jpg</span>
+              <span>Photo unavailable</span>
             ) : null}
           </div>
         ) : null}
@@ -167,7 +167,7 @@ export function PicturePuzzle({ isSolved, onSolved }: PicturePuzzleProps) {
                     }`}
                     key={`${tile}-${index}`}
                     onClick={() => handleTileClick(index)}
-                    style={getTileImageStyle(tile, hasPuzzleImage)}
+                    style={getTileImageStyle(tile, hasPuzzleImage ? image : undefined)}
                     type="button"
                   >
                     {!hasPuzzleImage ? <span>{tile + 1}</span> : null}
@@ -182,7 +182,7 @@ export function PicturePuzzle({ isSolved, onSolved }: PicturePuzzleProps) {
 
       {imageStatus === "error" ? (
         <p className="puzzle-fallback-note">
-          Puzzle photo placeholder active. Add the real image at public/assets/puzzle-photo.jpg.
+          The puzzle photo couldn&apos;t load.
         </p>
       ) : null}
 

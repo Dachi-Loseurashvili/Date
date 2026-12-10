@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { LOVE_SCRIPT_LINES, LOVE_SCRIPT_TEXT } from "@/legacy/girlfriends-day/lib/girlfriendDay";
 
 const ANIMATION_MS = 19000;
 const REDUCED_MOTION_MS = 5200;
@@ -10,7 +9,7 @@ function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-export function LoveScript() {
+export function LoveScript({ lines }: { lines: readonly string[] }) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [isReducedMotion, setIsReducedMotion] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -68,8 +67,8 @@ export function LoveScript() {
       ref={sectionRef}
     >
       {isVisible ? (
-        <p aria-label={LOVE_SCRIPT_TEXT} className="love-script-text">
-          {LOVE_SCRIPT_LINES.map((line, index) => (
+        <p aria-label={lines.join(" ")} className="love-script-text">
+          {lines.map((line, index) => (
             <span
               aria-hidden="true"
               className={`love-script-line love-script-line-${index + 1}`}

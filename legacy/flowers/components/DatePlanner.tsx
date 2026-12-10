@@ -1,8 +1,8 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import type { FLOWERS_COPY, FATE_WHEEL_OPTIONS } from "@/legacy/flowers/lib/content";
 import {
-  DATE_OPTIONS,
   PLAN_MAX_DATE,
   PLAN_MIN_DATE,
   type DatePlan,
@@ -12,12 +12,15 @@ import {
 import { FateWheel } from "@/legacy/flowers/components/FateWheel";
 
 type DatePlannerProps = {
+  copy: typeof FLOWERS_COPY.planner;
+  dateOptions: readonly DateType[];
+  fateOptions: typeof FATE_WHEEL_OPTIONS;
   onComplete: (plan: DatePlan, configured: boolean) => void;
 };
 
 type SubmitState = "idle" | "submitting" | "error";
 
-export function DatePlanner({ onComplete }: DatePlannerProps) {
+export function DatePlanner({ onComplete, copy, dateOptions, fateOptions }: DatePlannerProps) {
   const [dateType, setDateType] = useState<DateType | "">("");
   const [selectedDate, setSelectedDate] = useState(PLAN_MIN_DATE);
   const [selectedTime, setSelectedTime] = useState("");
@@ -59,7 +62,7 @@ export function DatePlanner({ onComplete }: DatePlannerProps) {
 
     setSubmitState("submitting");
     setErrorMessage("");
-    const validation = validatePlanPayload(plan);
+    const validation = validatePlanPayload(plan, dateOptions);
     if (!validation.ok) {
       setSubmitState("error");
       setErrorMessage(validation.error);
@@ -73,14 +76,14 @@ export function DatePlanner({ onComplete }: DatePlannerProps) {
   return (
     <article className="rounded-lg border border-purple-100/80 bg-white/90 px-6 py-7 shadow-soft backdrop-blur sm:px-8 sm:py-8">
       <div className="text-center">
-        <p className="text-sm font-semibold text-purple-600">kargi xo</p>
+        <p className="text-sm font-semibold text-purple-600">{copy.byline}</p>
         <h1 className="mt-3 text-2xl font-bold leading-tight text-purple-950 sm:text-3xl">
-          rogor dateze mivdivart?
+          {copy.title}
         </h1>
       </div>
 
       <form className="mt-7 space-y-5" onSubmit={handleSubmit}>
-        <FateWheel />
+        <FateWheel copy={copy} options={fateOptions} />
 
         <label className="block">
           <span className="mb-2 block text-sm font-semibold text-purple-900">
@@ -93,8 +96,8 @@ export function DatePlanner({ onComplete }: DatePlannerProps) {
             }
             value={dateType}
           >
-            <option value="">aarchie idea:</option>
-            {DATE_OPTIONS.map((option) => (
+            <option value="">{copy.choose}</option>
+            {dateOptions.map((option) => (
               <option key={option} value={option}>
                 {option}
               </option>
@@ -137,7 +140,7 @@ export function DatePlanner({ onComplete }: DatePlannerProps) {
         >
           {submitState === "submitting"
             ? "Filing the paperwork..."
-            : "Daaconfirme"}
+            : copy.confirm}
         </button>
 
         <p

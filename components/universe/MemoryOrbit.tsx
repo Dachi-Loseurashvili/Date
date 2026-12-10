@@ -1,36 +1,38 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { PointerEvent } from "react";
-import { memories } from "@/lib/universe";
+import type { Photograph } from "@/lib/universe";
 import { Arrow, ChapterLink, Photo, Star } from "./Artwork";
 
-const points = memories.map((_, index) => {
-  const y = 1 - ((index + 0.5) / memories.length) * 2;
-  const radius = Math.sqrt(1 - y * y);
-  const angle = index * Math.PI * (3 - Math.sqrt(5));
-  return { x: Math.cos(angle) * radius, y, z: Math.sin(angle) * radius };
-});
-const facing = (index: number) => ({
-  yaw: -Math.atan2(points[index].x, points[index].z),
-  pitch: Math.atan2(
-    points[index].y,
-    Math.hypot(points[index].x, points[index].z),
-  ),
+const facing = ({ x, y, z }: { x: number; y: number; z: number }) => ({
+  yaw: -Math.atan2(x, z),
+  pitch: Math.atan2(y, Math.hypot(x, z)),
 });
 
 export function MemoryOrbit({
+  memories,
   onOpen,
   onNext,
   paused = false,
 }: {
+  memories: readonly Photograph[];
   onOpen: (index: number) => void;
   onNext: () => void;
   paused?: boolean;
 }) {
+  const points = useMemo(
+    () => memories.map((_, index) => {
+      const y = 1 - ((index + 0.5) / memories.length) * 2;
+      const radius = Math.sqrt(1 - y * y);
+      const angle = index * Math.PI * (3 - Math.sqrt(5));
+      return { x: Math.cos(angle) * radius, y, z: Math.sin(angle) * radius };
+    }),
+    [memories],
+  );
   const field = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLButtonElement | null)[]>([]);
-  const initial = facing(0);
+  const initial = facing(points[0]);
   const rotation = useRef({
     yaw: initial.yaw,
     pitch: initial.pitch,
@@ -115,11 +117,11 @@ export function MemoryOrbit({
       resize.disconnect();
       document.removeEventListener("visibilitychange", resume);
     };
-  }, []);
+  }, [points]);
 
   const select = (index: number) => {
     const next = (index + memories.length) % memories.length;
-    const target = facing(next);
+    const target = facing(points[next]);
     const current = rotation.current;
     const difference = Math.atan2(
       Math.sin(target.yaw - current.yaw),

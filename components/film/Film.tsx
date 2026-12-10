@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { VersionMenu } from "@/components/versions/VersionMenu";
 import { loadClose, loadOpening, openingHold } from "./portrait";
 import { createRenderer } from "./renderer";
 import { chapterAt, chapters, cut, message } from "./timeline";
@@ -412,6 +413,7 @@ export function Film() {
       <audio ref={audio} src="/audio/coolaudio.mp3" preload="none" loop />
       <header className={styles.header}>
         <span className={styles.dedication}>For Ninuci</span>
+        <VersionMenu prominent onOpen={() => playback.current?.pause()} />
       </header>
 
       <section

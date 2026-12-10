@@ -1,3 +1,5 @@
+import "server-only";
+
 export type Photograph = {
   id: string;
   title: string;
@@ -63,10 +65,12 @@ export const memories: readonly Photograph[] = [
   },
 ];
 
-export const keepsakes: readonly (Photograph & {
+export type Keepsake = Photograph & {
   label: string;
   kind: string;
-})[] = [
+};
+
+export const keepsakes: readonly Keepsake[] = [
   {
     id: "mushrooms",
     title: "A tiny forest for two.",

@@ -2,14 +2,17 @@
 
 import { useMemo, useState } from "react";
 import { type DatePlan, formatPlanSummary } from "@/legacy/flowers/lib/plan";
+import type { FLOWERS_COPY } from "@/legacy/flowers/lib/content";
 
 type ConfirmationScreenProps = {
+  copy: typeof FLOWERS_COPY.confirmation;
   configured: boolean;
   onReset: () => void;
   plan: DatePlan;
 };
 
 export function ConfirmationScreen({
+  copy,
   configured,
   onReset,
   plan,
@@ -29,19 +32,19 @@ export function ConfirmationScreen({
   return (
     <article className="rounded-lg border border-purple-100/80 bg-white/90 px-6 py-7 text-center shadow-soft backdrop-blur sm:px-8 sm:py-8">
       <p className="text-sm font-semibold text-purple-600">
-        (kamerashi gxedav dzaan lamazi xar)
+        {copy.byline}
       </p>
       <h1 className="mt-3 text-2xl font-bold leading-tight text-purple-950 sm:text-3xl">
-        Date chanishnulia
+        {copy.title}
       </h1>
 
       {!configured ? (
         <p className="mx-auto mt-4 max-w-sm text-sm leading-6 text-purple-800/80">
-          Daascreenshote es da instagramze gamomigzavne, saiti armushaobs 😔💔
+          {copy.fallback}
         </p>
       ) : (
         <p className="mx-auto mt-4 max-w-sm text-sm leading-6 text-purple-800/80">
-          Gegma gadagzavnilia maghla
+          {copy.sent}
         </p>
       )}
 

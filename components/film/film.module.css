@@ -36,6 +36,16 @@
 }
 
 .header {
+  --version-trigger: #251821;
+  --version-radius: 6px;
+  --version-border: #82616e;
+  --version-surface: #21151f;
+  --version-ink: #ffe7ef;
+  --version-subtle: #d4aebe;
+  --version-hover: #39242f;
+  --version-accent: var(--action);
+  --version-accent-ink: var(--action-ink);
+  --version-error: #ffafbc;
   position: sticky;
   top: 0;
   z-index: 10;
@@ -46,6 +56,8 @@
   border-bottom: 1px solid var(--rule);
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   padding: 9px 0;
 }
 

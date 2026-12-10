@@ -5,12 +5,6 @@ import { useCallback, useRef, useState } from "react";
 
 const EDGE_PADDING = 8;
 const MIN_TRAVEL_DISTANCE = 120;
-const REJECTION_MESSAGES = [
-  "eg ghilaki ar mushaobs meore scade",
-  "ar mushaobstqo eg ghilaki",
-  "meore ghilaki scade aba",
-  "Yes roa magas unda daachiro"
-] as const;
 
 type Position = {
   left: number;
@@ -18,6 +12,7 @@ type Position = {
 };
 
 type RunawayButtonProps = {
+  messages: readonly string[];
   onRejectedAttempt: (message: string) => void;
 };
 
@@ -33,7 +28,7 @@ function distance(a: Position, b: Position): number {
   return Math.hypot(a.left - b.left, a.top - b.top);
 }
 
-export function RunawayButton({ onRejectedAttempt }: RunawayButtonProps) {
+export function RunawayButton({ messages, onRejectedAttempt }: RunawayButtonProps) {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const lastPointerRejectAt = useRef(0);
   const rejectionCount = useRef(0);
@@ -95,12 +90,12 @@ export function RunawayButton({ onRejectedAttempt }: RunawayButtonProps) {
 
   const rejectAndMove = useCallback(() => {
     const message =
-      REJECTION_MESSAGES[rejectionCount.current % REJECTION_MESSAGES.length];
+      messages[rejectionCount.current % messages.length];
 
     rejectionCount.current += 1;
     onRejectedAttempt(message);
     moveButton();
-  }, [moveButton, onRejectedAttempt]);
+  }, [messages, moveButton, onRejectedAttempt]);
 
   function handlePointerDown(event: PointerEvent<HTMLButtonElement>) {
     event.preventDefault();

@@ -1,3 +1,5 @@
+import "server-only";
+
 export type PhotoAsset = {
   id: string;
   src: string;
@@ -12,7 +14,7 @@ export type PhotoAsset = {
 export const PHOTO_MANIFEST = [
   {
     id: "hero",
-    src: "/versions/our-little-story/assets/memories/smile.jpg",
+    src: "/versions/media/our-little-story/assets/memories/smile.jpg",
     width: 840,
     height: 1280,
     alt: "მე და ნინუცი ყვავილების თაიგულით",
@@ -22,7 +24,7 @@ export const PHOTO_MANIFEST = [
   },
   {
     id: "hands",
-    src: "/versions/our-little-story/assets/memories/hands.jpg",
+    src: "/versions/media/our-little-story/assets/memories/hands.jpg",
     width: 936,
     height: 1050,
     alt: "ჩვენი ხელები და ერთნაირი სამაჯურები",
@@ -32,7 +34,7 @@ export const PHOTO_MANIFEST = [
   },
   {
     id: "bouquet-kiss",
-    src: "/versions/our-little-story/assets/memories/bouquet-kiss.jpg",
+    src: "/versions/media/our-little-story/assets/memories/bouquet-kiss.jpg",
     width: 965,
     height: 1280,
     alt: "მე და ნინუცი ყვავილების თაიგულთან",
@@ -42,7 +44,7 @@ export const PHOTO_MANIFEST = [
   },
   {
     id: "garden-kiss",
-    src: "/versions/our-little-story/assets/memories/garden-kiss.jpg",
+    src: "/versions/media/our-little-story/assets/memories/garden-kiss.jpg",
     width: 852,
     height: 1280,
     alt: "ჩვენი კოცნა ბაღში",
@@ -52,7 +54,7 @@ export const PHOTO_MANIFEST = [
   },
   {
     id: "film-one",
-    src: "/versions/our-little-story/assets/memories/film-one.jpg",
+    src: "/versions/media/our-little-story/assets/memories/film-one.jpg",
     width: 1079,
     height: 1124,
     alt: "ჩვენი ერთად გადაღებული ფოტო",
@@ -62,7 +64,7 @@ export const PHOTO_MANIFEST = [
   },
   {
     id: "film-two",
-    src: "/versions/our-little-story/assets/memories/film-two.jpg",
+    src: "/versions/media/our-little-story/assets/memories/film-two.jpg",
     width: 1080,
     height: 1132,
     alt: "ჩვენი მხიარული ფოტო ახლო ხედით",
@@ -72,7 +74,7 @@ export const PHOTO_MANIFEST = [
   },
   {
     id: "film-three",
-    src: "/versions/our-little-story/assets/memories/film-three.jpg",
+    src: "/versions/media/our-little-story/assets/memories/film-three.jpg",
     width: 1079,
     height: 1097,
     alt: "ჩვენი კოცნა ღამით",
@@ -82,7 +84,7 @@ export const PHOTO_MANIFEST = [
   },
   {
     id: "sunlit-kiss",
-    src: "/versions/our-little-story/assets/memories/sunlit-kiss.jpg",
+    src: "/versions/media/our-little-story/assets/memories/sunlit-kiss.jpg",
     width: 608,
     height: 622,
     alt: "ჩვენი კოცნა დღის შუქზე",
@@ -148,8 +150,6 @@ export const KEEPSAKES = [
     note: "მსიამოვნებს ფიქრი მომავალზე რომელიც შენს გარეშე არ წარმომიდგენია",
   },
 ] as const;
-
-export const KEEPSAKES_REQUIRED_TO_UNLOCK = KEEPSAKES.length;
 
 // The complete letter lives here so its wording stays easy to edit.
 export const FINAL_LETTER = {

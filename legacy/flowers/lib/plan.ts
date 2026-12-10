@@ -1,11 +1,4 @@
-export const DATE_OPTIONS = [
-  "Coffee",
-  "Restorani",
-  "Kino",
-  "Gaseirneba da temebi",
-  "Siurprizi (me avarchev)",
-  "sxva idea (instagramze momcere)",
-] as const;
+import type { DATE_OPTIONS } from "./content";
 
 export const PLAN_YEAR = "2026";
 export const PLAN_MIN_DATE = `${PLAN_YEAR}-06-01`;
@@ -42,8 +35,8 @@ type ValidationResult =
       error: string;
     };
 
-export function isDateType(value: unknown): value is DateType {
-  return typeof value === "string" && DATE_OPTIONS.includes(value as DateType);
+function isDateType(value: unknown, options: readonly DateType[]): value is DateType {
+  return typeof value === "string" && options.some((option) => option === value);
 }
 
 export function isCalendarDate(value: unknown): value is string {
@@ -78,14 +71,14 @@ export function isTimeInput(value: unknown): value is string {
   return hour >= 0 && hour <= 23 && minute >= 0 && minute <= 59;
 }
 
-export function validatePlanPayload(value: unknown): ValidationResult {
+export function validatePlanPayload(value: unknown, options: readonly DateType[]): ValidationResult {
   if (!value || typeof value !== "object") {
     return { ok: false, error: "Expected a JSON object." };
   }
 
   const payload = value as Record<string, unknown>;
 
-  if (!isDateType(payload.dateType)) {
+  if (!isDateType(payload.dateType, options)) {
     return { ok: false, error: "Invalid date type." };
   }
 

@@ -1,16 +1,26 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import type { ReactNode } from "react";
 import { FlowerRain } from "@/legacy/girlfriends-day/components/FlowerRain";
 import { LoveScript } from "@/legacy/girlfriends-day/components/LoveScript";
 import { PasswordGate } from "@/legacy/girlfriends-day/components/PasswordGate";
 import { PicturePuzzle } from "@/legacy/girlfriends-day/components/PicturePuzzle";
-import { PlaylistSection } from "@/legacy/girlfriends-day/components/PlaylistSection";
 import { RomanticBackground } from "@/legacy/girlfriends-day/components/RomanticBackground";
 
 type Stage = "locked" | "flowerTransition" | "puzzle" | "content";
 
-export default function Home() {
+export default function Home({
+  passcode,
+  puzzleImage,
+  lines,
+  children,
+}: {
+  passcode: string;
+  puzzleImage: string;
+  lines: readonly string[];
+  children: ReactNode;
+}) {
   const [stage, setStage] = useState<Stage>("locked");
 
   const handleUnlock = useCallback(() => {
@@ -31,7 +41,7 @@ export default function Home() {
     <main className="girlfriend-page">
       <RomanticBackground />
 
-      {stage === "locked" ? <PasswordGate onUnlock={handleUnlock} /> : null}
+      {stage === "locked" ? <PasswordGate passcode={passcode} onUnlock={handleUnlock} /> : null}
 
       {stage === "flowerTransition" ? (
         <FlowerRain onFinish={handleFlowerFinish} />
@@ -39,12 +49,12 @@ export default function Home() {
 
       {stage === "puzzle" || stage === "content" ? (
         <div className="girlfriend-content">
-          <PicturePuzzle isSolved={contentUnlocked} onSolved={handlePuzzleSolved} />
+          <PicturePuzzle image={puzzleImage} isSolved={contentUnlocked} onSolved={handlePuzzleSolved} />
 
           {contentUnlocked ? (
             <>
-              <PlaylistSection />
-              <LoveScript />
+              {children}
+              <LoveScript lines={lines} />
             </>
           ) : null}
         </div>

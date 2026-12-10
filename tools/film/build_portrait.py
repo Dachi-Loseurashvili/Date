@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "stuff/film-references/gorgeousgf/image.png"
-EYE_REFERENCE = ROOT / "public/assets/universe/garden.webp"
+EYE_REFERENCE = ROOT / "archive-media/somewhere-only-us/photos/garden.webp"
 OUT = ROOT / "public/assets/film"
 SIZE = (543, 977)
 TILE = (256, 461)

@@ -2,14 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent } from "react";
-import { memories } from "@/lib/universe";
+import type { Photograph } from "@/lib/universe";
 import { Arrow, Photo, Star } from "./Artwork";
 
 export function Reunion({
+  memories,
   onLetter,
   onRestart,
   onReveal,
 }: {
+  memories: readonly Photograph[];
   onLetter: () => void;
   onRestart: () => void;
   onReveal: (value: boolean) => void;

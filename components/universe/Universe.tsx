@@ -2,8 +2,16 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- The film opens in its own document. */
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { chapters, keepsakes, memories } from "@/lib/universe";
-import type { Chapter, PhotoSelection } from "@/lib/universe";
+import { VersionMenu } from "@/components/versions/VersionMenu";
+import type { FINAL_LETTER } from "@/lib/surpriseContent";
+import type {
+  Chapter,
+  Keepsake,
+  Photograph,
+  PhotoSelection,
+  chapters as chapterList,
+} from "@/lib/universe";
+import { recordPlayerVersion } from "@/lib/versions";
 import { OrbitMark, Star } from "./Artwork";
 import { Cover } from "./Cover";
 import { MemoryOrbit } from "./MemoryOrbit";
@@ -16,7 +24,12 @@ import { Transit } from "./Transit";
 import { useSoundtrack } from "./useSoundtrack";
 import { LetterDialog, PhotoDialog } from "./Dialogs";
 
-export function Universe() {
+export function Universe({ chapters, keepsakes, memories, letter }: {
+  chapters: typeof chapterList;
+  keepsakes: readonly Keepsake[];
+  memories: readonly Photograph[];
+  letter: typeof FINAL_LETTER;
+}) {
   const [chapter, setChapter] = useState<Chapter>("entrance");
   const [entered, setEntered] = useState(false);
   const [travelling, setTravelling] = useState(false);
@@ -96,7 +109,7 @@ export function Universe() {
       <Sky dark={dark} energy={energy} burst={afterglow} />
       <audio
         ref={audio}
-        src="/audio/always-forever.mp3"
+        src="/versions/media/somewhere-only-us/always-forever.mp3"
         preload="none"
         loop
         onPlaying={() => setSound("on")}
@@ -152,6 +165,7 @@ export function Universe() {
               </>
             )}
           </div>
+          <VersionMenu prominent current={recordPlayerVersion.slug} />
         </div>
       </header>
       {entered && sound === "error" && (
@@ -176,6 +190,7 @@ export function Universe() {
             {chapter === "entrance" && <Cover onEnter={() => go("orbit")} />}
             {chapter === "orbit" && (
               <MemoryOrbit
+                memories={memories}
                 paused={!!selection}
                 onOpen={(index) =>
                   setSelection({ collection: memories, index })
@@ -183,9 +198,10 @@ export function Universe() {
                 onNext={() => go("darkroom")}
               />
             )}
-            {chapter === "darkroom" && <Darkroom onNext={() => go("things")} />}
+            {chapter === "darkroom" && <Darkroom memories={memories} onNext={() => go("things")} />}
             {chapter === "things" && (
               <LittleThings
+                keepsakes={keepsakes}
                 found={found}
                 onDiscover={discover}
                 onOpen={(index) => {
@@ -197,6 +213,7 @@ export function Universe() {
             )}
             {chapter === "reunion" && (
               <Reunion
+                memories={memories}
                 onReveal={setAfterglow}
                 onLetter={() => setLetterOpen(true)}
                 onRestart={() => {
@@ -246,7 +263,7 @@ export function Universe() {
           onStep={stepPhoto}
         />
       )}
-      {letterOpen && <LetterDialog onClose={() => setLetterOpen(false)} />}
+      {letterOpen && <LetterDialog letter={letter} onClose={() => setLetterOpen(false)} />}
       {travelling && <Transit />}
     </main>
   );
