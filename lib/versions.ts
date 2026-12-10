@@ -1,3 +1,15 @@
+export const recordPlayerVersion = {
+  slug: "somewhere-only-us",
+  title: "Somewhere, only us.",
+  date: "29 Oct 2026",
+  commit: "ac34f91b6181ffcb2cf4fa3cf24d7549f43f8bb2",
+  commitTitle: "version navigation",
+  pageTitle: "Somewhere, only us.",
+  description: "A small world, made of all our little things. For Ninutsi, from Dachi.",
+  lang: "en",
+  themeColor: "#102a25",
+} as const;
+
 export const pastVersions = [
   {
     slug: "flowers",
@@ -32,6 +44,7 @@ export const pastVersions = [
     lang: "ka",
     themeColor: "#170d2c",
   },
+  recordPlayerVersion,
 ] as const;
 
 export type PastVersion = (typeof pastVersions)[number];

@@ -1,0 +1,36 @@
+{
+  "source": {
+    "width": 543,
+    "height": 977
+  },
+  "tile": {
+    "width": 256,
+    "height": 461,
+    "columns": 6
+  },
+  "framesPerAtlas": 18,
+  "frameCount": 54,
+  "fps": 18,
+  "eyePlate": {
+    "x": 273,
+    "y": 182,
+    "width": 220,
+    "height": 256
+  },
+  "eyes": [
+    {
+      "x": 233.2745,
+      "y": 187.7651,
+      "radius": 13.0879,
+      "aspect": 0.9753,
+      "angle": 0.687543
+    },
+    {
+      "x": 347.9962,
+      "y": 290.1374,
+      "radius": 15.7329,
+      "aspect": 0.9016,
+      "angle": 0.875569
+    }
+  ]
+}

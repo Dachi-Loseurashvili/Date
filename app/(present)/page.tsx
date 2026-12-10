@@ -1,5 +1,5 @@
-import { Universe } from "@/components/universe/Universe";
+import { Film } from "@/components/film/Film";
 
 export default function Home() {
-  return <Universe />;
+  return <Film />;
 }

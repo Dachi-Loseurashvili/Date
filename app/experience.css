@@ -16,6 +16,14 @@
   justify-content: flex-end;
   gap: 18px;
 }
+.masthead-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .universe {
   position: relative;
   isolation: isolate;
@@ -71,11 +79,6 @@
 }
 .sound-is-off .sound-bars {
   animation: sound-beacon 2.8s ease-in-out infinite;
-}
-.prelude-header-note {
-  font-size: 8px;
-  letter-spacing: 0.12em;
-  color: #becab0;
 }
 
 /* A deliberately prominent, user-started listening ritual. */
@@ -1579,16 +1582,16 @@
     grid-row: 1;
     justify-self: end;
   }
+  .masthead-back {
+    font-size: 8px;
+    letter-spacing: .02em;
+  }
   .sound-toggle {
     min-width: 91px;
     padding: 9px 11px;
     font-size: 8px;
     min-height: 39px;
     gap: 7px;
-  }
-  .prelude-header-note {
-    font-size: 6px;
-    letter-spacing: 0.1em;
   }
   .chapter-nav {
     gap: 9px;
@@ -2131,6 +2134,11 @@
     letter-spacing: 0.06em;
   }
 }
+@media (max-width: 360px) {
+  .masthead-playback .masthead-index {
+    display: none;
+  }
+}
 @media (max-width: 380px) {
   .footer-signature > span {
     display: none;
@@ -2162,9 +2170,6 @@
   .record-start {
     font-size: 10px;
     padding: 16px 18px;
-  }
-  .prelude-header-note {
-    font-size: 5px;
   }
   .prelude-footnote {
     font-size: 5px;

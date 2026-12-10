@@ -1,54 +1,28 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import "../globals.css";
-import "../experience.css";
+import styles from "@/components/film/film.module.css";
+import { background } from "@/components/film/timeline";
 
 export const metadata: Metadata = {
-  title: "Somewhere, only us.",
-  description:
-    "A small world, made of all our little things. For Ninutsi, from Dachi.",
+  title: "For Ninutsi",
+  description: "A little film for Ninutsi, from Dachi.",
   robots: {
-    follow: false,
     index: false,
-    googleBot: { follow: false, index: false },
+    follow: false,
+    googleBot: { index: false, follow: false },
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#102a25",
+  themeColor: background,
   width: "device-width",
   initialScale: 1,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: ReactNode }>) {
+export default function FilmLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <head>
-        <link
-          rel="preload"
-          href="/fonts/instrument-serif.ttf"
-          as="font"
-          type="font/ttf"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="/fonts/instrument-serif-italic.ttf"
-          as="font"
-          type="font/ttf"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="/fonts/dm-sans.ttf"
-          as="font"
-          type="font/ttf"
-          crossOrigin="anonymous"
-        />
-      </head>
-      <body>{children}</body>
+      <body className={styles.document}>{children}</body>
     </html>
   );
 }

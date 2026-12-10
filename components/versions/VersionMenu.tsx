@@ -9,9 +9,11 @@ import styles from "./Versions.module.css";
 export function VersionMenu({
   current,
   prominent = false,
+  onToggle,
 }: {
   current?: VersionSlug;
   prominent?: boolean;
+  onToggle?: (open: boolean) => void;
 }) {
   const menu = useRef<HTMLDetailsElement>(null);
 
@@ -38,6 +40,7 @@ export function VersionMenu({
     <details
       ref={menu}
       className={`${styles.menu} ${prominent ? styles.prominent : ""}`}
+      onToggle={onToggle ? event => onToggle(event.currentTarget.open) : undefined}
       onBlur={(event) => {
         if (
           event.relatedTarget instanceof Node &&
