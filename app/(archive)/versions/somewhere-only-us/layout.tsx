@@ -6,7 +6,7 @@ import "@/app/experience.css";
 export const metadata: Metadata = {
   title: "Somewhere, only us.",
   description:
-    "A small world, made of all our little things. For Ninuci, from Dachi.",
+    "A smaall world, made of all our little  things. For Ninuci, from Dachi.",
   robots: {
     follow: false,
     index: false,
